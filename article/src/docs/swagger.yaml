@@ -1,0 +1,49 @@
+openapi: 3.0.0
+info:
+  title: Article Service API
+  description: Dokumentasi API untuk Backend Core Service (Submission Artikel & Event Publisher)
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: API Gateway (Reverse Proxy)
+  - url: http://localhost:3000
+    description: Article Service (Direct Localhost)
+paths:
+  /health:
+    get:
+      summary: Health Check Endpoint
+      description: Mengecek status nyala aplikasi dan koneksi database.
+      responses:
+        '200':
+          description: Service berjalan normal.
+  /api/articles:
+    post:
+      summary: Submit Artikel Baru
+      description: Menyimpan artikel mentah ke database dan mempublikasikan event ke RabbitMQ.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - sender_id
+                - receiver_id
+                - content
+              properties:
+                sender_id:
+                  type: integer
+                  example: 1
+                receiver_id:
+                  type: integer
+                  example: 2
+                content:
+                  type: string
+                  example: "Sistem verifikasi realisasi infrastruktur desa."
+      responses:
+        '201':
+          description: Artikel berhasil disimpan dan event RabbitMQ diterbitkan.
+        '400':
+          description: Input tidak valid (ada field yang kosong).
+        '500':
+          description: Kesalahan pada sisi server atau database.
