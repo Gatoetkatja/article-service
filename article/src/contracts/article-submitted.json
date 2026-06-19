@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ArticleSubmittedEvent",
+  "type": "object",
+  "properties": {
+    "article_id": {
+      "type": "integer",
+      "description": "ID unik artikel dari database PostgreSQL"
+    },
+    "sender_id": {
+      "type": "integer",
+      "description": "ID user pengirim artikel"
+    },
+    "receiver_id": {
+      "type": "integer",
+      "description": "ID user penerima artikel"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Waktu pembuatan artikel dalam format ISO 8601"
+    }
+  },
+  "required": ["article_id", "sender_id", "receiver_id", "created_at"]
+}
